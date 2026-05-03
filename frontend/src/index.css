@@ -1,0 +1,169 @@
+:root {
+    --bg-primary: #0a0a0f;
+    --bg-secondary: #111118;
+    --bg-card: #16161f;
+    --bg-card-hover: #1e1e2a;
+    --border: #2a2a3d;
+    --border-bright: #3d3d5c;
+    --accent: #7c6dfa;
+    --accent-bright: #9d91ff;
+    --accent-glow: rgba(124, 109, 250, 0.25);
+    --accent2: #fa6d8c;
+    --accent2-glow: rgba(250, 109, 140, 0.2);
+    --accent3: #6dfacc;
+    --text-primary: #e8e8f0;
+    --text-secondary: #8888a8;
+    --text-muted: #55556a;
+    --node-width: 240px;
+    --handle-size: 10px;
+    --radius: 10px;
+    --radius-sm: 6px;
+    --font-mono: 'Space Mono', monospace;
+    --font-sans: 'DM Sans', sans-serif;
+    --shadow-node: 0 4px 30px rgba(0, 0, 0, 0.5), 0 0 0 1px var(--border);
+    --shadow-glow: 0 0 20px var(--accent-glow);
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    font-family: var(--font-sans);
+    font-size: 14px;
+    line-height: 1.5;
+    overflow: hidden;
+}
+
+
+/* ReactFlow canvas */
+
+.react-flow__renderer {
+    background: var(--bg-primary);
+}
+
+.react-flow__background pattern circle {
+    fill: #2a2a3d;
+}
+
+.react-flow__edge-path {
+    stroke: var(--accent);
+    stroke-width: 2;
+    opacity: 0.7;
+}
+
+.react-flow__edge.selected .react-flow__edge-path {
+    stroke: var(--accent-bright);
+    opacity: 1;
+}
+
+.react-flow__connection-path {
+    stroke: var(--accent-bright);
+    stroke-width: 2;
+}
+
+.react-flow__handle {
+    width: 14px !important;
+    height: 14px !important;
+    background: var(--accent) !important;
+    border: 2px solid var(--bg-primary) !important;
+    border-radius: 50% !important;
+    cursor: crosshair !important;
+    transition: transform 0.15s, background 0.15s, box-shadow 0.15s;
+}
+
+.react-flow__handle:hover {
+    transform: scale(1.4);
+    background: var(--accent-bright) !important;
+    box-shadow: 0 0 8px var(--accent-glow) !important;
+}
+
+.react-flow__handle-left {
+    left: -8px !important;
+}
+
+.react-flow__handle-right {
+    right: -8px !important;
+}
+
+.react-flow__controls {
+    background: var(--bg-card) !important;
+    border: 1px solid var(--border) !important;
+    border-radius: var(--radius) !important;
+    overflow: hidden;
+    box-shadow: var(--shadow-node);
+}
+
+.react-flow__controls-button {
+    background: var(--bg-card) !important;
+    border: none !important;
+    border-bottom: 1px solid var(--border) !important;
+    color: var(--text-secondary) !important;
+    fill: var(--text-secondary) !important;
+    transition: background 0.15s, fill 0.15s;
+}
+
+.react-flow__controls-button:hover {
+    background: var(--bg-card-hover) !important;
+    fill: var(--accent-bright) !important;
+}
+
+.react-flow__minimap {
+    background: var(--bg-card) !important;
+    border: 1px solid var(--border) !important;
+    border-radius: var(--radius) !important;
+}
+
+input,
+textarea,
+select {
+    font-family: var(--font-sans);
+    font-size: 13px;
+    background: var(--bg-secondary);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    color: var(--text-primary);
+    padding: 6px 10px;
+    outline: none;
+    transition: border-color 0.15s, box-shadow 0.15s;
+    width: 100%;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px var(--accent-glow);
+}
+
+input::placeholder,
+textarea::placeholder {
+    color: var(--text-muted);
+}
+
+select option {
+    background: var(--bg-secondary);
+}
+
+
+/* Scrollbars */
+
+::-webkit-scrollbar {
+    width: 5px;
+    height: 5px;
+}
+
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--border-bright);
+    border-radius: 10px;
+}

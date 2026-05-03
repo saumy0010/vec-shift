@@ -1,0 +1,9 @@
+.text-node__textarea {
+  resize: none;
+  overflow: hidden;
+  min-height: 64px;
+  line-height: 1.5;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  transition: border-color 0.15s, box-shadow 0.15s, height 0.1s;
+}
